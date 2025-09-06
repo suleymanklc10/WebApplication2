@@ -1,0 +1,24 @@
+{% extends 'core/base.html' %}
+
+{% block title %}{{ post.title }}{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-12">
+        <div class="card">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <h1>{{ post.title }}</h1>
+                <small>{{ post.created_at|date:"F d, Y" }}</small>
+            </div>
+            <div class="card-body">
+                <p class="card-text">{{ post.content }}</p>
+            </div>
+            <div class="card-footer">
+                <a href="{% url 'post_list' %}" class="btn btn-secondary">Back to List</a>
+                <a href="{% url 'post_update' pk=post.pk %}" class="btn btn-warning">Edit</a>
+                <a href="{% url 'post_delete' pk=post.pk %}" class="btn btn-danger">Delete</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
